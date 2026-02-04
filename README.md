@@ -23,6 +23,12 @@ License: MIT
 open Clip2Notion.popclipext
 ```
 
+**Notion 설정**
+1. Notion Integration을 생성하고 Internal Integration Secret(`ntn_...`)을 복사합니다.
+2. 저장할 데이터베이스를 열고 Connections에서 Integration을 연결합니다.
+3. 데이터베이스 URL에서 Database ID(32자리)를 복사합니다.
+4. PopClip 설정에 API Key와 Database ID를 입력합니다.
+
 **Usage**
 1. Select text
 2. Click the blue **N** icon in PopClip
