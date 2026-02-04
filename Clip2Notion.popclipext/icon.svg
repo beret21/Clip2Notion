@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Notion 스타일 N 아이콘 -->
+  <!-- 둥근 모서리 사각형 배경 -->
+  <rect x="10" y="10" width="80" height="80" rx="12" ry="12" fill="#2563EB"/>
+  <!-- N 글자 -->
+  <path d="M30 70 V30 H42 L58 55 V30 H70 V70 H58 L42 45 V70 Z" fill="white"/>
+</svg>

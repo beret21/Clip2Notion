@@ -1,0 +1,47 @@
+# ═══════════════════════════════════════════════════════════════
+# Clip2Notion PopClip Extension Configuration
+# ═══════════════════════════════════════════════════════════════
+# 버전: 2.0.0
+# 설명: 선택한 텍스트를 Notion 데이터베이스에 저장하는 PopClip Extension
+#
+# 구성 요소:
+#   - Config.yaml: PopClip 확장 설정 (이 파일)
+#   - save_to_notion.sh: Shell 래퍼 (패키지 자동 설치, 환경 설정)
+#   - Clip2Notion.py: 메인 Python 스크립트 (HTML→Markdown→Notion 변환)
+#   - icon.svg: 확장 아이콘
+#
+# 사용자 설정:
+#   - Notion API Key: Notion Integration에서 발급받은 API 키
+#   - Database ID: 저장할 Notion 데이터베이스 ID
+# ═══════════════════════════════════════════════════════════════
+
+name: Clip2Notion
+identifier: com.beret21.clip2notion
+description: 선택한 텍스트를 Notion에 저장합니다.
+icon: preserve-color file:icon.svg
+popclip version: 4586
+
+options:
+  - identifier: notionApiKey
+    type: secret
+    label: Notion API Key
+    description: Notion Integration API 키 (ntn_xxx 또는 secret_xxx)
+
+  - identifier: notionDbId
+    type: secret
+    label: Database ID
+    description: 저장할 Notion Database ID (32자리 영숫자)
+
+actions:
+  # 선택 영역을 시스템 클립보드에 복사 후 저장 (크기 제한 없음)
+  # before: copy → PopClip이 액션 실행 전에 Cmd+C 수행
+  # Python 스크립트는 시스템 클립보드에서 직접 읽음
+  - title: Notion에 저장
+    icon: preserve-color file:icon.svg
+    shell script file: save_to_notion.sh
+    before: copy
+    after: show-status
+
+# network 권한 필요 (Notion API 호출)
+entitlements:
+  - network

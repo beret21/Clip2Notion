@@ -1,0 +1,19 @@
+# 환경 변수 (API 키 포함)
+.env
+
+# macOS
+.DS_Store
+*.swp
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 로그 파일
+*.log
+
+# IDE
+.vscode/
+.idea/
